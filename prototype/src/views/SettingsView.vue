@@ -15,7 +15,7 @@ import {
   RUTINAS, rutinaEnPalabras, TIPOS_MOTO, tipoMotoTitulo,
 } from '../domain/catalogo'
 import type { Dias, PlantillaId, Rutina, TipoMoto, Transmision } from '../domain/types'
-import { app, avisar, hoy, restablecerDatosDePrueba } from '../store'
+import { app, avisar, fijarTema, hoy, restablecerDatosDePrueba } from '../store'
 
 const router = useRouter()
 const v = computed(() => app.vehiculo!)
@@ -41,6 +41,10 @@ const dias = computed({ get: () => v.value.dias, set: (x: Dias) => (v.value.dias
 const sinOdometro = computed({
   get: () => !v.value.odometroFunciona,
   set: (x: boolean) => (v.value.odometroFunciona = !x),
+})
+const modoOscuro = computed({
+  get: () => app.prefs.tema === 'oscuro',
+  set: (x: boolean) => fijarTema(x ? 'oscuro' : 'claro'),
 })
 const tasaManual = computed({
   get: () => v.value.tasaManual ?? '',
@@ -97,6 +101,32 @@ function restablecerTodo() {
     </template>
 
     <div class="flex flex-col gap-3 px-4 pb-6">
+      <!-- Acceso a Itinera Pro -->
+      <RouterLink
+        to="/settings/pro"
+        class="focus-ring flex min-h-14 items-center justify-between gap-3 rounded-[22px] bg-brand px-4 py-3 text-brand-ink transition-opacity hover:opacity-95"
+      >
+        <span class="flex items-center gap-3 min-w-0">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-ink/15 text-brand-ink">
+            <Icon name="spark" :size="20" />
+          </span>
+          <span class="min-w-0">
+            <span class="block text-base font-bold leading-tight">Itinera Pro</span>
+            <span class="block truncate text-sm text-brand-ink/75">Respaldo en nube, silueta 2D y ahorro · $49/mes</span>
+          </span>
+        </span>
+        <Icon name="chevron" class="text-brand-ink/75" />
+      </RouterLink>
+
+      <!-- Apariencia (Modo claro / oscuro) -->
+      <section class="card px-4 py-1.5" aria-label="Apariencia">
+        <SwitchRow
+          v-model="modoOscuro"
+          label="Modo oscuro"
+          detail="Tablero oscuro para manejar de noche"
+        />
+      </section>
+
       <section class="card px-4 py-3.5" aria-labelledby="s-moto">
         <h2 id="s-moto" class="section-title">Mi moto</h2>
         <label class="mt-2 flex flex-col gap-1.5 text-base font-medium text-ink">
@@ -144,13 +174,24 @@ function restablecerTodo() {
         <h2 id="s-taller" class="section-title">Mi taller de confianza</h2>
         <p class="label-text">Solo se guarda en tu teléfono.</p>
         <input v-model="v.taller" class="field mt-2" placeholder="Nombre de tu taller" aria-label="Nombre de tu taller" />
-        <button type="button" class="btn-secondary mt-2 w-full" @click="escanear">Escanear QR del taller</button>
+        <button type="button" class="btn-elevated mt-2 w-full text-base" @click="escanear">Escanear QR del taller</button>
       </section>
 
       <RouterLink to="/settings/intervals" class="card row-tap justify-between px-4 py-3">
         <span>
           <span class="block text-base font-bold text-ink">Intervalos de mantenimiento</span>
           <span class="block text-sm text-ink-muted">Cada cuánto toca cada pieza</span>
+        </span>
+        <Icon name="chevron" class="text-ink-muted" />
+      </RouterLink>
+
+      <RouterLink to="/settings/help" class="card row-tap justify-between px-4 py-3">
+        <span class="flex items-center gap-3">
+          <Icon name="help" :size="20" class="text-brand" />
+          <span>
+            <span class="block text-base font-bold text-ink">Ayuda y preguntas frecuentes</span>
+            <span class="block text-sm text-ink-muted">Guías rápidas y dudas por correo</span>
+          </span>
         </span>
         <Icon name="chevron" class="text-ink-muted" />
       </RouterLink>
@@ -177,13 +218,13 @@ function restablecerTodo() {
       </section>
 
       <section class="card px-4 py-1.5" aria-label="Promociones">
-        <SwitchRow v-model="app.prefs.mostrarPromociones" label="Mostrar promociones de negocios cercanos" detail="Próximamente. Siempre marcadas como pagadas." />
+        <SwitchRow v-model="app.prefs.mostrarPromociones" label="Mostrar promociones de negocios cercanos" detail="Solo cuando toca servicio. Siempre marcadas como pagadas." />
       </section>
 
       <section class="card px-4 py-3.5" aria-labelledby="s-datos">
         <h2 id="s-datos" class="section-title">Tus datos</h2>
         <p class="label-text">Todo vive en tu teléfono. Guarda una copia antes de cambiar de celular.</p>
-        <button type="button" class="btn-secondary mt-2.5 w-full" @click="respaldo = true">Guardar copia de respaldo</button>
+        <button type="button" class="btn-elevated mt-2.5 w-full text-base" @click="respaldo = true">Guardar copia de respaldo</button>
         <button type="button" class="btn-danger mt-2 w-full" @click="restablecer = true">Restablecer datos de prueba</button>
       </section>
     </div>
@@ -191,10 +232,10 @@ function restablecerTodo() {
     <DialogRoot v-model:open="respaldo">
       <DialogPortal to="#sheet-root">
         <DialogOverlay class="absolute inset-0 z-40 bg-ink/45" />
-        <DialogContent class="absolute inset-x-0 bottom-0 z-50 max-h-[85%] overflow-y-auto rounded-t-7 bg-surface px-4 pb-5 pt-4 focus:outline-none">
+        <DialogContent class="absolute inset-x-0 bottom-0 z-50 max-h-[85%] overflow-y-auto rounded-t-[28px] bg-canvas px-4 pb-5 pt-4 shadow-[0_-12px_40px_-16px_rgba(17,18,21,0.3)] focus:outline-none">
           <DialogTitle class="screen-title">Copia de respaldo</DialogTitle>
           <DialogDescription class="mt-1 text-base text-ink-muted">Así se vería el archivo itinera-respaldo-{{ hoy }}.json</DialogDescription>
-          <pre class="mt-3 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-3 bg-canvas p-3 text-sm text-ink">{{ respaldoTexto }}</pre>
+          <pre class="font-tech mt-3 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-[18px] bg-surface p-3.5 text-sm text-ink">{{ respaldoTexto }}</pre>
           <button type="button" class="btn-primary mt-3 w-full" @click="avisar('En la app real aquí se guarda el archivo en tu teléfono'); respaldo = false">
             Guardar archivo
           </button>

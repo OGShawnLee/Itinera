@@ -9,15 +9,15 @@ const tabs: { to: string; label: string; icon: IconName }[] = [
 </script>
 
 <template>
-  <nav class="shrink-0 grid grid-cols-3 bg-surface border-t border-line" aria-label="Secciones">
+  <nav class="shrink-0 grid grid-cols-3 bg-canvas border-t border-line/60 px-2 pb-1 pt-0.5" aria-label="Secciones">
     <RouterLink
       v-for="t in tabs"
       :key="t.to"
       :to="t.to"
-      class="focus-ring relative flex flex-col items-center justify-center gap-0.5 min-h-15 text-sm font-medium text-ink-muted"
-      active-class="text-brand! font-bold!"
+      class="focus-ring relative flex flex-col items-center justify-center gap-0.5 min-h-14 rounded-[16px] text-sm font-medium text-ink-muted transition-colors"
+      active-class="text-ink! font-bold!"
     >
-      <Icon :name="t.icon" :size="22" />
+      <Icon :name="t.icon" :size="21" />
       {{ t.label }}
     </RouterLink>
   </nav>

@@ -2,6 +2,7 @@
 export type IconName =
   | 'back' | 'plus' | 'check' | 'home' | 'list' | 'settings' | 'wrench' | 'camera'
   | 'share' | 'store' | 'close' | 'info' | 'chevron' | 'photo' | 'gauge' | 'bell' | 'map'
+  | 'sun' | 'moon' | 'spark' | 'help' | 'cloud' | 'wallet' | 'mail' | 'shield'
 
 withDefaults(defineProps<{ name: IconName; size?: number }>(), { size: 22 })
 </script>
@@ -61,5 +62,21 @@ withDefaults(defineProps<{ name: IconName; size?: number }>(), { size: 22 })
     <template v-else-if="name === 'map'">
       <path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z" /><circle cx="12" cy="10.5" r="2" />
     </template>
+    <template v-else-if="name === 'sun'">
+      <circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </template>
+    <path v-else-if="name === 'moon'" d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z" />
+    <path v-else-if="name === 'spark'" d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z" />
+    <template v-else-if="name === 'help'">
+      <circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7" /><path d="M12 17.5h.01" />
+    </template>
+    <path v-else-if="name === 'cloud'" d="M7 18h10.5a3.5 3.5 0 0 0 .5-6.95A5.5 5.5 0 0 0 7.4 9.6 4 4 0 0 0 7 18z" />
+    <template v-else-if="name === 'wallet'">
+      <rect x="3.5" y="6" width="17" height="12" rx="2.5" /><path d="M15 12h5.5" /><circle cx="16.5" cy="12" r="0.8" />
+    </template>
+    <template v-else-if="name === 'mail'">
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7l8 6 8-6" />
+    </template>
+    <path v-else-if="name === 'shield'" d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6l7-3z" />
   </svg>
 </template>

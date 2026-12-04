@@ -37,11 +37,11 @@ function restablecer() {
           <div class="mt-1 grid grid-cols-2 gap-2">
             <label class="flex flex-col gap-1 text-sm text-ink-muted">
               Kilómetros
-              <input v-model.number="v.intervalos[t].km" type="number" min="100" step="100" class="field" />
+              <input v-model.number="v.intervalos[t].km" type="number" min="100" step="100" class="field bg-elevated!" />
             </label>
             <label class="flex flex-col gap-1 text-sm text-ink-muted">
               Días
-              <input :value="v.intervalos[t].dias ?? ''" type="number" min="1" class="field" placeholder="Sin límite" @change="fijarDias(t, $event)" />
+              <input :value="v.intervalos[t].dias ?? ''" type="number" min="1" class="field bg-elevated!" placeholder="Sin límite" @change="fijarDias(t, $event)" />
             </label>
           </div>
           <p class="mt-1 text-sm text-ink-muted">{{ v.intervalos[t].km.toLocaleString('es-MX') }} km o {{ enMeses(v.intervalos[t].dias) }}</p>

@@ -10,17 +10,17 @@ const vigencia = fechaCorta(sumarDias(hoy, 30))
 
 <template>
   <section
-    class="rounded-5 border-2 border-dashed border-line-strong bg-surface px-4 py-3.5"
+    class="rounded-[24px] bg-surface px-4 py-3.5"
     aria-labelledby="promo-nombre"
     data-promo
   >
-    <div class="flex flex-wrap gap-2">
+    <div class="flex items-center justify-between gap-2">
       <span class="badge-neutral">Promoción pagada</span>
-      <span class="badge border-brand-soft bg-brand-tint text-brand">Próximamente</span>
+      <span class="text-xs font-medium text-ink-muted">Xalapa, Ver.</span>
     </div>
     <div class="mt-2.5 flex items-start gap-3">
-      <span class="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-3 bg-canvas text-ink">
-        <Icon name="store" />
+      <span class="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-elevated text-ink">
+        <Icon name="store" :size="20" />
       </span>
       <div class="min-w-0">
         <h2 id="promo-nombre" class="section-title">Refaccionaria Ejemplo</h2>
@@ -28,14 +28,14 @@ const vigencia = fechaCorta(sumarDias(hoy, 30))
         <p class="text-sm text-ink-muted">Vigente hasta el {{ vigencia }}</p>
       </div>
     </div>
-    <div class="mt-3 flex items-center justify-between gap-3 rounded-3 bg-canvas px-3.5 py-2">
+    <div class="mt-3 flex items-center justify-between gap-3 rounded-[16px] bg-elevated px-3.5 py-2.5">
       <span class="text-sm text-ink-muted">Muestra este código en mostrador</span>
-      <span class="shrink-0 whitespace-nowrap text-xl font-bold tracking-[0.06em] text-ink">{{ CODIGO_DEMO }}</span>
+      <span class="font-tech shrink-0 whitespace-nowrap text-xl font-bold tracking-[0.08em] text-ink">{{ CODIGO_DEMO }}</span>
     </div>
     <p class="mt-2.5 text-sm text-ink-muted">Itinera no califica ni certifica talleres.</p>
     <button
       type="button"
-      class="btn-secondary mt-2.5 w-full px-3"
+      class="btn-elevated mt-2.5 w-full text-base"
       @click="avisar('En la app real aquí se abre WhatsApp')"
     >
       Cómo llegar o escribir por WhatsApp

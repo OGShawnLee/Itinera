@@ -100,7 +100,7 @@ const fallback = computed(() => (paso.value > 1 ? `/onboarding?paso=${paso.value
     <template #header>
       <TopBar :title="`Paso ${paso} de 3`" :fallback="fallback" :show-back="paso > 1 || !!app.vehiculo" :bordered="false" />
       <div class="flex gap-1.5 bg-canvas px-4 pb-1" aria-hidden="true">
-        <span v-for="n in 3" :key="n" class="h-1.5 flex-1 rounded-full" :class="n <= paso ? 'bg-brand' : 'bg-line'" />
+        <span v-for="n in 3" :key="n" class="h-1.5 flex-1 rounded-full transition-colors" :class="n <= paso ? 'bg-brand' : 'bg-surface-alt'" />
       </div>
     </template>
 
@@ -137,7 +137,7 @@ const fallback = computed(() => (paso.value > 1 ? `/onboarding?paso=${paso.value
 
     <!-- Paso 2: rutina primero (Captura 1), luego odómetro -->
     <div v-else-if="paso === 2" class="flex flex-col gap-4 px-4 pb-6 pt-2.5">
-      <div class="flex min-h-11 items-center justify-between gap-3 rounded-3 bg-surface px-3.5 ring-1 ring-line" data-recap>
+      <div class="flex min-h-11 items-center justify-between gap-3 rounded-[18px] bg-surface px-4" data-recap>
         <span class="min-w-0 truncate text-base text-ink">
           <span class="text-ink-muted">Tu moto: </span><span class="font-bold">{{ f.tipo ? tipoMotoTitulo(f.tipo) : 'Sin elegir' }}</span>
         </span>

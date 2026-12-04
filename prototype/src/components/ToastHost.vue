@@ -17,7 +17,7 @@ import { toasts } from '../store'
       <p
         v-for="t in toasts"
         :key="t.id"
-        class="max-w-full rounded-3 bg-ink px-4 py-3 text-base font-medium text-surface shadow-[0_8px_20px_-10px_rgba(27,42,39,0.6)]"
+        class="max-w-full rounded-full bg-brand px-5 py-3 text-base font-medium text-brand-ink shadow-[0_10px_24px_-10px_rgba(17,18,21,0.45)]"
       >
         {{ t.texto }}
       </p>

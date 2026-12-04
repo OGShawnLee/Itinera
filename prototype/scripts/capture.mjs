@@ -1,4 +1,4 @@
-// Genera las 6 capturas (390×844 a escala 2 = PNG de 780×1688) desde el build servido por `bun run preview`.
+// Genera las 8 capturas (390×844 a escala 2 = PNG de 780×1688) desde el build servido por `bun run preview`.
 import { mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from 'playwright'

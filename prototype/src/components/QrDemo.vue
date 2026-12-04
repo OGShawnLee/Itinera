@@ -30,13 +30,13 @@ const esquinas = [
     :viewBox="`-1 -1 ${N + 2} ${N + 2}`"
     role="img"
     aria-label="Código QR de ejemplo"
-    class="shrink-0 rounded-2 bg-surface"
+    class="shrink-0 rounded-[14px] bg-elevated p-1"
     shape-rendering="crispEdges"
   >
     <rect v-for="(c, i) in celdas" :key="i" :x="c.x" :y="c.y" width="1" height="1" class="fill-ink" />
     <g v-for="(e, i) in esquinas" :key="`e${i}`">
       <rect :x="e.x" :y="e.y" width="7" height="7" class="fill-ink" />
-      <rect :x="e.x + 1" :y="e.y + 1" width="5" height="5" class="fill-surface" />
+      <rect :x="e.x + 1" :y="e.y + 1" width="5" height="5" class="fill-elevated" />
       <rect :x="e.x + 2" :y="e.y + 2" width="3" height="3" class="fill-ink" />
     </g>
   </svg>

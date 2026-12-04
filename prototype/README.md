@@ -14,7 +14,9 @@ Prototipo estático del seguimiento preventivo de mantenimiento de motocicletas 
 
 ## Rutas útiles para pruebas en línea
 
-- `/` o `/home`: pantalla principal con datos de ejemplo (`Mi FT150`).
+- `/` o `/home`: tablero principal (`Mi FT150`) con silueta 2D interactiva (cadena o CVT), planeador de ahorro y semáforo de 5 piezas (`?theme=dark` abre modo oscuro directo).
 - `/onboarding`: flujo inicial de 3 pasos para probar la configuración desde cero en celular.
-- `/comercio`: vista demostrativa de validación de código para negocios.
-- En pantallas de escritorio (`>= 480px`), aparece a la izquierda la barra **Simulador del prototipo** para restablecer datos, empezar desde cero o alternar entre cadena y banda CVT.
+- `/settings/pro`: comparativa Gratis (`$0`) vs. **Itinera Pro** (`$49/mes` o `$449/año`).
+- `/settings/help`: soporte en 3 capas (FAQ, formulario por correo y canal privado Pro/comercios).
+- `/comercio`: vista demostrativa de validación de código corto (`ITN-482`), prueba por volumen y cartel QR para talleres/refaccionarias en Xalapa.
+- En pantallas de escritorio (`>= 480px`), aparece a la izquierda la barra **Simulador del prototipo** para alternar tema claro/oscuro, cambiar entre cadena y banda CVT, restablecer datos o empezar desde cero.

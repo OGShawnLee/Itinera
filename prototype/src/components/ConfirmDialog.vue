@@ -18,7 +18,7 @@ function confirmar() {
     <DialogPortal to="#sheet-root">
       <DialogOverlay class="absolute inset-0 z-40 bg-ink/45" />
       <DialogContent
-        class="absolute inset-x-4 top-1/2 z-50 -translate-y-1/2 rounded-5 bg-surface p-5 focus:outline-none"
+        class="absolute inset-x-4 top-1/2 z-50 -translate-y-1/2 rounded-[24px] bg-canvas p-5 shadow-[0_20px_50px_-15px_rgba(17,18,21,0.35)] focus:outline-none"
       >
         <DialogTitle class="screen-title">{{ title }}</DialogTitle>
         <DialogDescription class="mt-2 text-base text-ink-muted">{{ description }}</DialogDescription>

@@ -22,13 +22,13 @@ const conMarco = computed(() => !ui.limpio && !angosto.value)
 <template>
   <div
     v-if="conMarco"
-    class="min-h-dvh flex flex-wrap items-center justify-center gap-10 px-6 py-8 bg-line/50"
+    class="min-h-dvh flex flex-wrap items-center justify-center gap-10 px-6 py-8 bg-stage"
   >
     <SimToolbar />
     <div
       id="phone-frame"
       data-phone-frame
-      class="relative overflow-hidden [transform:translateZ(0)] w-[390px] h-[844px] shrink-0 rounded-[40px] bg-canvas ring-10 ring-ink shadow-[0_24px_60px_-20px_rgba(27,42,39,0.45)]"
+      class="relative overflow-hidden [transform:translateZ(0)] w-[390px] h-[844px] shrink-0 rounded-[32px] bg-canvas ring-[6px] ring-ink/90 shadow-[0_24px_60px_-24px_rgba(17,18,21,0.32)]"
     >
       <RouterView />
       <ToastHost />

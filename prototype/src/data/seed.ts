@@ -11,11 +11,14 @@ export const PRUEBA_CLIENTES_GRATIS = 10
 
 export const CODIGO_DEMO = 'ITN-482'
 
+export type Tema = 'claro' | 'oscuro'
+
 export interface Preferencias {
   mostrarPromociones: boolean
   alertas: 'ambas' | 'rojo'
   checkinDia: string
   checkinHora: string
+  tema: Tema
 }
 
 export interface DemoComercio {
@@ -48,7 +51,13 @@ export const DESFASES: Record<TareaId, number> = {
 }
 
 export function prefsIniciales(): Preferencias {
-  return { mostrarPromociones: true, alertas: 'ambas', checkinDia: 'domingo', checkinHora: '19:00' }
+  return {
+    mostrarPromociones: true,
+    alertas: 'ambas',
+    checkinDia: 'domingo',
+    checkinHora: '19:00',
+    tema: 'claro',
+  }
 }
 
 export function comercioInicial(): DemoComercio {

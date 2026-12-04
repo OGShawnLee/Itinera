@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { ITEMS } from './domain/catalogo'
 import type { ItemId } from './domain/types'
-import { app, fijarLimpio, restablecerDatosDePrueba } from './store'
+import { app, fijarLimpio, fijarTema, restablecerDatosDePrueba } from './store'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -24,6 +24,8 @@ const routes: RouteRecordRaw[] = [
   },
   { path: '/settings', component: () => import('./views/SettingsView.vue'), meta: { requiereMoto: true } },
   { path: '/settings/intervals', component: () => import('./views/IntervalsView.vue'), meta: { requiereMoto: true } },
+  { path: '/settings/pro', component: () => import('./views/ProView.vue'), meta: { requiereMoto: true } },
+  { path: '/settings/help', component: () => import('./views/HelpView.vue'), meta: { requiereMoto: true } },
   { path: '/calibrate', component: () => import('./views/CalibrateView.vue'), meta: { requiereMoto: true } },
   {
     path: '/consumable/:id',
@@ -50,6 +52,8 @@ router.beforeEach((to) => {
   if (to.query.clean === '1') fijarLimpio(true)
   if (to.query.clean === '0') fijarLimpio(false)
   if (to.query.seed === '1') restablecerDatosDePrueba()
+  if (to.query.theme === 'dark') fijarTema('oscuro')
+  if (to.query.theme === 'light') fijarTema('claro')
   if (to.meta.requiereMoto && !app.vehiculo) return { path: '/onboarding', replace: true }
   return true
 })

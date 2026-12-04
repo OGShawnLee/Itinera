@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import BrandMark from '../components/BrandMark.vue'
 import Icon from '../components/Icon.vue'
 import QrDemo from '../components/QrDemo.vue'
 import StatusShape from '../components/StatusShape.vue'
+import WearSegments from '../components/WearSegments.vue'
 import { CODIGO_DEMO, PRUEBA_CLIENTES_GRATIS } from '../data/seed'
 import type { Estado } from '../domain/types'
 import { app, avisar } from '../store'
@@ -35,52 +37,53 @@ const RES: Record<typeof resultado.value, { estado: Estado; titulo: string; text
     estado: 'ok',
     titulo: 'Código válido',
     texto: 'Aplica 10% en cambio de aceite. Ya quedó contado.',
-    clase: 'bg-ok-surface border-ok-border text-ok-text',
+    clase: 'bg-ok-surface text-ok-text',
   },
   usado: {
     estado: 'warn',
     titulo: 'Ya usado',
     texto: 'Este código ya se cobró antes. No apliques el descuento.',
-    clase: 'bg-warn-surface border-warn-border text-warn-text',
+    clase: 'bg-warn-surface text-warn-text',
   },
   'no-encontrado': {
     estado: 'crit',
     titulo: 'No encontrado',
     texto: 'Revisa que esté bien escrito, por ejemplo ITN-482.',
-    clase: 'bg-crit-surface border-crit-border text-crit-text',
+    clase: 'bg-crit-surface text-crit-text',
   },
 }
 const r = computed(() => RES[resultado.value])
-const avance = computed(() => `${(app.comercio.comprobados / PRUEBA_CLIENTES_GRATIS) * 100}%`)
 </script>
 
 <template>
   <div class="h-full overflow-y-auto bg-canvas">
-    <div class="flex flex-col gap-3 px-4 pb-6 pt-4">
-      <header>
-        <p class="flex items-center gap-2 text-sm font-medium text-ink-muted">
-          <span class="inline-flex size-6 items-center justify-center rounded-2 bg-brand text-sm font-bold text-brand-ink" aria-hidden="true">i</span>
-          Itinera para negocios
-        </p>
-        <div class="mt-2 flex items-center gap-2.5">
-          <h1 class="screen-title">Comprobar clientes</h1>
-          <span class="badge border-brand-soft bg-brand-tint text-brand">Próximamente</span>
+    <div class="flex flex-col gap-3 px-4 pb-5 pt-4">
+      <!-- Cabecera abierta limpia sobre el canvas -->
+      <header class="px-1">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <BrandMark :size="32" />
+            <span class="text-sm font-medium text-ink-muted">Itinera para negocios · Xalapa</span>
+          </div>
         </div>
-        <p class="text-base text-ink-muted">Refaccionaria Ejemplo</p>
+        <h1 class="mt-2 text-2xl leading-tight tracking-[-0.02em] text-ink">
+          <span class="font-normal">Comprobar </span><span class="font-bold">clientes</span>
+        </h1>
+        <p class="text-sm text-ink-muted">Refaccionaria Ejemplo</p>
       </header>
 
-      <section class="card px-4 py-3.5" aria-label="Comprobar un código">
+      <section class="rounded-[24px] bg-surface px-4 py-3.5" aria-label="Comprobar un código">
         <label for="codigo" class="text-base font-medium text-ink">Escribe el código del cliente</label>
         <input
           id="codigo"
           v-model="codigo"
-          class="field mt-1.5 text-lg font-bold tracking-[0.06em] uppercase"
+          class="field font-tech mt-1.5 bg-elevated! text-lg font-bold tracking-[0.08em] uppercase"
           autocomplete="off"
           @keydown.enter="comprobar"
         />
         <button type="button" class="btn-primary mt-2.5 w-full" @click="comprobar">Comprobar código</button>
-        <div class="mt-3 flex items-start gap-3 rounded-3 border px-3.5 py-2.5" :class="r.clase" role="status" data-resultado>
-          <StatusShape :estado="r.estado" :size="26" class="mt-0.5" />
+        <div class="mt-3 flex items-start gap-3 rounded-[18px] px-3.5 py-2.5" :class="r.clase" role="status" data-resultado>
+          <StatusShape :estado="r.estado" :size="24" class="mt-0.5" />
           <div>
             <p class="text-lg font-bold leading-tight">{{ r.titulo }}</p>
             <p class="text-sm text-ink">{{ r.texto }}</p>
@@ -88,24 +91,31 @@ const avance = computed(() => `${(app.comercio.comprobados / PRUEBA_CLIENTES_GRA
         </div>
       </section>
 
-      <section class="card px-4 py-3.5" aria-label="Tu prueba y tu mes">
-        <p class="text-base font-bold text-ink">Clientes comprobados gratis: {{ app.comercio.comprobados }} de {{ PRUEBA_CLIENTES_GRATIS }}</p>
-        <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-canvas ring-1 ring-line" aria-hidden="true">
-          <div class="h-full rounded-full bg-brand" :style="{ width: avance }" />
-        </div>
+      <section class="rounded-[24px] bg-surface px-4 py-3.5" aria-label="Tu prueba y tu mes">
+        <p class="text-base font-bold text-ink">
+          Clientes comprobados gratis: <span class="font-tech">{{ app.comercio.comprobados }} de {{ PRUEBA_CLIENTES_GRATIS }}</span>
+        </p>
+        <WearSegments
+          class="mt-2"
+          :fraccion="app.comercio.comprobados / PRUEBA_CLIENTES_GRATIS"
+          :segments="10"
+          tone="brand"
+          size="sm"
+          :aria-label="`Clientes comprobados gratis: ${app.comercio.comprobados} de ${PRUEBA_CLIENTES_GRATIS}`"
+        />
         <p class="mt-2.5 text-base text-ink">
           Este mes: {{ app.comercio.vieron }} personas vieron su promoción y {{ app.comercio.llegaron }} llegaron con código.
         </p>
-        <p class="mt-1.5 text-sm text-ink-muted">Al terminar la prueba eliges: cuota fija al mes o pago por cada cliente comprobado.</p>
+        <p class="mt-1 text-sm text-ink-muted">Al terminar la prueba eliges: cuota fija al mes o pago por cada cliente comprobado.</p>
       </section>
 
-      <section class="card flex items-center gap-3.5 px-3.5 py-3" aria-label="Cartel para tu mostrador">
-        <QrDemo :size="88" class="ring-1 ring-line" />
+      <section class="rounded-[24px] bg-surface flex items-center gap-3.5 px-4 py-3" aria-label="Cartel para tu mostrador">
+        <QrDemo :size="84" />
         <div class="min-w-0">
           <p class="text-base font-bold text-ink">Código QR de ejemplo</p>
-          <p class="text-sm text-ink-muted">Tu cartel para que tus clientes descarguen la app.</p>
-          <button type="button" class="btn-secondary mt-1.5 min-h-11" @click="avisar('En la app real aquí se abre el menú para imprimir')">
-            <Icon name="share" :size="20" />
+          <p class="text-sm text-ink-muted">Tu cartel de mostrador para que tus clientes descarguen la app.</p>
+          <button type="button" class="btn-elevated mt-2 px-3.5" @click="avisar('En la app real aquí se abre el menú para imprimir')">
+            <Icon name="share" :size="18" />
             Imprimir cartel
           </button>
         </div>

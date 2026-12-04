@@ -1,6 +1,6 @@
 import { computed, reactive, ref, watch } from 'vue'
 import {
-  comercioInicial, crearSeed, DEMO_TODAY, prefsIniciales, type EstadoApp,
+  comercioInicial, crearSeed, DEMO_TODAY, prefsIniciales, type EstadoApp, type Tema,
 } from './data/seed'
 import { evaluarTodo, type EvalItem } from './domain/vehiculo'
 import type { ItemId } from './domain/types'
@@ -15,7 +15,10 @@ function cargar(): EstadoApp {
     const raw = localStorage.getItem(CLAVE)
     if (raw) {
       const data = JSON.parse(raw) as EstadoApp
-      if (data && 'registros' in data && 'prefs' in data && 'comercio' in data) return data
+      if (data && 'registros' in data && 'prefs' in data && 'comercio' in data) {
+        data.prefs = { ...prefsIniciales(), ...data.prefs }
+        return data
+      }
     }
   } catch {
     // Sin almacenamiento disponible: se usan los datos de prueba.
@@ -24,6 +27,27 @@ function cargar(): EstadoApp {
 }
 
 export const app = reactive<EstadoApp>(cargar())
+
+export function aplicarTemaEnDom(tema: Tema): void {
+  if (typeof document === 'undefined') return
+  const oscuro = tema === 'oscuro'
+  document.documentElement.dataset.theme = oscuro ? 'dark' : 'light'
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', oscuro ? '#0D0E11' : '#FFFFFF')
+}
+
+export function fijarTema(tema: Tema): void {
+  app.prefs.tema = tema
+  aplicarTemaEnDom(tema)
+}
+
+aplicarTemaEnDom(app.prefs.tema)
+
+watch(
+  () => app.prefs.tema,
+  (t) => aplicarTemaEnDom(t),
+  { immediate: true },
+)
 
 watch(
   app,

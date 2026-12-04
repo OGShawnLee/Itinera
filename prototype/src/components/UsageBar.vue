@@ -15,7 +15,7 @@ const relleno = computed(() => {
   <div>
     <div class="flex items-baseline justify-between gap-3">
       <span class="text-base font-medium text-ink">{{ label }}</span>
-      <span v-if="pct != null" class="text-base font-bold text-ink tabular-nums">{{ pct }}%</span>
+      <span v-if="pct != null" class="font-tech text-base font-bold text-ink">{{ pct }}%</span>
       <span v-else class="text-sm text-ink-muted">Sin límite de tiempo</span>
     </div>
     <div

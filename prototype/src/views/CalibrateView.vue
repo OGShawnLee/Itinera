@@ -78,7 +78,7 @@ const puedeConfirmar = computed(() =>
     <DialogPortal to="#sheet-root">
       <DialogOverlay class="absolute inset-0 z-40 bg-ink/45" />
       <DialogContent
-        class="absolute inset-x-0 bottom-0 z-50 max-h-[88%] overflow-y-auto rounded-t-7 bg-surface px-4 pb-5 pt-2 focus:outline-none"
+        class="absolute inset-x-0 bottom-0 z-50 max-h-[88%] overflow-y-auto rounded-t-[28px] bg-canvas px-4 pb-5 pt-2.5 shadow-[0_-12px_40px_-16px_rgba(17,18,21,0.3)] focus:outline-none"
         data-calibrate
         @open-auto-focus="enfocar"
       >
@@ -87,7 +87,7 @@ const puedeConfirmar = computed(() =>
           <DialogTitle class="screen-title pt-1.5">
             {{ cambiarRutina ? 'Cambié mi rutina' : v.odometroFunciona ? 'Ajustar uso' : '¿Cómo usaste tu moto esta semana?' }}
           </DialogTitle>
-          <DialogClose class="focus-ring inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink hover:bg-canvas cursor-pointer" aria-label="Cerrar">
+          <DialogClose class="focus-ring inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-ink hover:bg-surface-alt cursor-pointer" aria-label="Cerrar">
             <Icon name="close" />
           </DialogClose>
         </div>

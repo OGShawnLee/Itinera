@@ -102,7 +102,7 @@ function guardar() {
             Otro o reparación general
           </button>
         </div>
-        <div v-if="elegidos.includes('transmision')" class="mt-3 rounded-3 bg-surface p-3 ring-1 ring-line">
+        <div v-if="elegidos.includes('transmision')" class="mt-3 rounded-[22px] bg-surface p-3.5">
           <p class="text-base font-medium text-ink">¿Qué le hiciste a la {{ v.transmision === 'cadena' ? 'cadena' : 'banda' }}?</p>
           <RadioGroupRoot v-model="subTransmision" class="mt-2 flex flex-col gap-1.5" aria-label="Trabajo en la transmisión">
             <OptionItem :value="corta" :title="NOMBRE_TAREA[corta]" />

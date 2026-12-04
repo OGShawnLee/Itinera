@@ -10,12 +10,13 @@ const DESKTOP = { width: 1280, height: 960 }
 
 const RUTAS = [
   '/onboarding', '/onboarding?paso=2', '/onboarding?paso=3', '/home', '/history', '/history/r-aceite',
-  '/settings', '/settings/intervals', '/calibrate',
+  '/settings', '/settings/intervals', '/settings/pro', '/settings/help', '/calibrate',
   '/consumable/aceite', '/consumable/transmision', '/consumable/frenos', '/consumable/bujia', '/consumable/llantas',
   '/log-service', '/export', '/notificaciones', '/comercio',
 ]
 const RUTAS_ESPERADAS = [
-  '/', '/onboarding', '/home', '/history', '/history/:logId', '/settings', '/settings/intervals', '/calibrate',
+  '/', '/onboarding', '/home', '/history', '/history/:logId', '/settings', '/settings/intervals',
+  '/settings/pro', '/settings/help', '/calibrate',
   '/consumable/:id', '/log-service', '/export', '/notificaciones', '/comercio', '/:pathMatch(.*)*',
 ]
 const PROHIBIDAS = [
@@ -92,7 +93,7 @@ try {
       if (prohibidas.length) falla('9', { ruta, prohibidas })
       if (externos.length) falla('9', { ruta, externos })
       if (info.estrellas) falla('9', { ruta, estrellas: true })
-      if (otraMoto) falla('9', { ruta, selectorDeMotos: true })
+      if (otraMoto && ruta !== '/settings/pro') falla('9', { ruta, selectorDeMotos: true })
       if (ruta === '/export' && /\$\s?49|pagar|precio|premium|comprar|suscrip/i.test(info.texto)) falla('9', { ruta, cobro: true })
     }
     reporte.checks.rutas = porRuta

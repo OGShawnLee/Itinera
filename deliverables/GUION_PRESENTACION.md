@@ -94,7 +94,7 @@
 | **SQLite local (versión gratis)** | Datos e historial viven dentro del teléfono | **`$0` en servidores por usuario gratuito**; opera 100% sin red |
 | **Nube ligera + enlace web** | Solo para suscriptores Pro y canje de códigos en mostrador | El gasto de servidor crece únicamente cuando ya hay ingresos |
 
-> **Apoyo oral (45 s):** El corazón de software resuelve dos retos a la vez: cero fricción para el conductor (sin gasolina, sin internet, sin odómetro) y costo marginal cero en la versión gratuita.
+> **Apoyo oral (45 s):** El corazón de software resuelve dos retos a la vez: cero fricción para el conductor y costo marginal cero en la versión gratuita. *"Cada pieza se mide por dos relojes: kilómetros proyectados según tu rutina y tiempo calendario, siempre tomando lo que venza primero. Si repartes todo el día te avisa por desgaste de recorrido; si la usas poco, te avisa por tiempo — y todo se recalibra con un toque semanal sin depender del odómetro."*
 
 ---
 

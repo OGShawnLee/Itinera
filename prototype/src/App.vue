@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import SimToolbar from './components/SimToolbar.vue'
 import ToastHost from './components/ToastHost.vue'
-import { ui } from './store'
+import { fijarLimpio, ui } from './store'
+
+const route = useRoute()
+const router = useRouter()
 
 const mq = window.matchMedia('(max-width: 479px)')
 const angosto = ref(mq.matches)
@@ -15,16 +19,29 @@ onMounted(() => {
 })
 onBeforeUnmount(() => mq.removeEventListener('change', actualizar))
 
-/** Con ?clean=1 o pantalla angosta: sin barra del simulador ni marco. */
-const conMarco = computed(() => !ui.limpio && !angosto.value)
+function mostrarSimulador() {
+  fijarLimpio(false)
+  if ('clean' in route.query) {
+    const { clean: _omit, ...rest } = route.query
+    router.replace({ path: route.path, query: rest })
+  }
+}
 </script>
 
 <template>
   <div
-    v-if="conMarco"
+    v-if="!angosto"
     class="min-h-dvh flex flex-wrap items-center justify-center gap-10 px-6 py-8 bg-stage"
   >
-    <SimToolbar />
+    <SimToolbar v-if="!ui.limpio" />
+    <button
+      v-else
+      type="button"
+      class="focus-ring fixed top-4 right-4 z-50 rounded-full border border-line bg-canvas/95 px-3.5 py-2 text-sm font-medium text-ink shadow-sm backdrop-blur hover:bg-surface"
+      @click="mostrarSimulador"
+    >
+      Mostrar simulador
+    </button>
     <div
       id="phone-frame"
       data-phone-frame

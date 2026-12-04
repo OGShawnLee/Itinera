@@ -2,22 +2,36 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { SwitchRoot, SwitchThumb } from 'reka-ui'
+import type { Tema } from '../data/seed'
 import type { TipoMoto } from '../domain/types'
 import { app, avisar, empezarDesdeCero, fijarLimpio, fijarTema, restablecerDatosDePrueba } from '../store'
 
 const router = useRouter()
 const route = useRoute()
 
-const capturas = [
-  { n: 1, url: '/onboarding?paso=2&seed=1&clean=1', nota: 'Configuración inicial' },
-  { n: 2, url: '/home?seed=1&clean=1', nota: 'Inicio con semáforo' },
-  { n: 3, url: '/notificaciones?seed=1&clean=1', nota: 'Pantalla de bloqueo' },
-  { n: 4, url: '/export?seed=1&clean=1', nota: 'Resumen gratis' },
-  { n: 5, url: '/consumable/aceite?seed=1&clean=1', nota: 'Aceite con promoción' },
-  { n: 6, url: '/comercio?seed=1&clean=1', nota: 'Vista del comercio' },
-  { n: 7, url: '/home?seed=1&clean=1&theme=dark', nota: 'Inicio en modo oscuro' },
-  { n: 8, url: '/settings/pro?seed=1&clean=1', nota: 'Itinera Pro' },
+interface Captura {
+  n: number
+  to: string
+  tema: Tema
+  nota: string
+}
+
+const capturas: Captura[] = [
+  { n: 1, to: '/onboarding?paso=2', tema: 'claro', nota: 'Configuración inicial' },
+  { n: 2, to: '/home', tema: 'claro', nota: 'Inicio con semáforo' },
+  { n: 3, to: '/notificaciones', tema: 'claro', nota: 'Pantalla de bloqueo' },
+  { n: 4, to: '/export', tema: 'claro', nota: 'Resumen gratis' },
+  { n: 5, to: '/consumable/aceite', tema: 'claro', nota: 'Aceite con promoción' },
+  { n: 6, to: '/comercio', tema: 'claro', nota: 'Vista del comercio' },
+  { n: 7, to: '/home', tema: 'oscuro', nota: 'Inicio en modo oscuro' },
+  { n: 8, to: '/settings/pro', tema: 'claro', nota: 'Itinera Pro' },
 ]
+
+function abrirCaptura(c: Captura) {
+  restablecerDatosDePrueba()
+  fijarTema(c.tema)
+  router.push(c.to)
+}
 
 const siluetas: { id: TipoMoto; label: string }[] = [
   { id: 'calle', label: 'Calle' },
@@ -71,10 +85,14 @@ function limpio() {
     <h3 class="mt-4 text-base font-bold">Capturas de revisión</h3>
     <ul class="mt-1 flex flex-col">
       <li v-for="c in capturas" :key="c.n">
-        <a :href="c.url" target="_blank" class="focus-ring flex min-h-11 items-center justify-between gap-2 rounded-[14px] px-2 text-base font-medium text-ink hover:bg-surface">
+        <button
+          type="button"
+          class="focus-ring flex w-full min-h-11 items-center justify-between gap-2 rounded-[14px] px-2 text-left text-base font-medium text-ink hover:bg-surface"
+          @click="abrirCaptura(c)"
+        >
           <span>Captura {{ c.n }}</span>
           <span class="text-sm font-normal text-ink-muted">{{ c.nota }}</span>
-        </a>
+        </button>
       </li>
     </ul>
 

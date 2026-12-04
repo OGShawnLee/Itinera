@@ -8,7 +8,7 @@ Punto de entrada del repositorio **Itinera**. Leer antes de planear o ejecutar t
 - [ROUTES.md](ROUTES.md): rutas, guards, pantallas, notificaciones y vistas diferidas de Fase 1.
 - [PROGRESS.md](PROGRESS.md): estado actual, trabajo en curso y próximos pasos.
 - [NOTES.md](NOTES.md): ideas en evaluación y catálogo de fuentes verificadas (tiendas, salarios, legal/PI y mercado).
-- [`../deliverables/`](../deliverables/): única fuente de verdad de los entregables académicos (`ESTUDIO_DE_MERCADO.md`, `ESTUDIO_TECNICO.md`, `ESTUDIO_TECNICO_FINANCIERO.md`, `LOG_RETROALIMENTACION.md`).
+- [`../deliverables/`](../deliverables/): única fuente de verdad de los entregables académicos (`ESTUDIO_ORGANIZACIONAL.md`, `ESTUDIO_DE_MERCADO.md`, `ESTUDIO_TECNICO.md`, `ESTUDIO_ECONOMICO_FINANCIERO.md`, `RESULTADOS_ENCUESTA_PILOTO.md`, `LOG_RETROALIMENTACION.md`).
 - [`../prototype/`](../prototype/README.md): prototipo móvil interactivo (datos simulados en Xalapa) y capturas `390×844`.
 - [`../scripts/forms/`](../scripts/forms/README.md): generadores de Google Forms para el levantamiento de campo.
 

@@ -15,5 +15,5 @@ Aplicación móvil para gestionar el mantenimiento preventivo y correctivo de mo
 - [`.routing/ROUTES.md`](.routing/ROUTES.md): mapa de pantallas, flujos de navegación y notificaciones.
 - [`.routing/PROGRESS.md`](.routing/PROGRESS.md): estado actual y pendientes.
 - [`prototype/`](prototype/README.md): prototipo móvil interactivo en Vue 3 + Vite + UnoCSS + Bun y capturas `390×844` para validación en campo.
-- [`deliverables/`](deliverables/): entregables académicos limpios (`ESTUDIO_DE_MERCADO.md`, `ESTUDIO_TECNICO.md`, `ESTUDIO_TECNICO_FINANCIERO.md` y `LOG_RETROALIMENTACION.md`).
+- [`deliverables/`](deliverables/): entregables académicos limpios (`ESTUDIO_ORGANIZACIONAL.md`, `ESTUDIO_DE_MERCADO.md`, `ESTUDIO_TECNICO.md`, `ESTUDIO_ECONOMICO_FINANCIERO.md`, `RESULTADOS_ENCUESTA_PILOTO.md` y `LOG_RETROALIMENTACION.md`).
 - [`scripts/forms/`](scripts/forms/README.md): generadores en Google Apps Script para los instrumentos de campo.

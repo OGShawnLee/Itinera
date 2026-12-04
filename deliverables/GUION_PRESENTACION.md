@@ -8,16 +8,16 @@
 
 ## Reparto de tiempos por expositor
 
-| Expositor | Rol real en Itinera | Láminas asignadas | Tiempo total |
+| Expositor | Rol real en Itinera | Slides asignadas | Tiempo total |
 | :--- | :--- | :--- | :---: |
-| **Gerardo Abraham Barrón Gómez** | Dirección General, Producto y Comercial | `0`, `1A`, `1B`, `2`, `6`, `7`, `11A`, `11B`, `12` | `4 min 45 s` |
-| **Alberto Villalba Figueroa** | QA, Pruebas en Campo y Soporte | `4`, `5`, `8` | `1 min 45 s` |
-| **Edgar Vázquez García** | Dirección de Tecnología e Implementación | `3`, `9A`, `9B`, `10` | `2 min 35 s` |
-| **Total exposición** | **16 láminas principales (12 puntos de rúbrica)** | **`0` a `12`** | **`9 min 05 s`** |
+| **Gerardo Abraham Barrón Gómez** | Dirección General, Producto y Comercial | `1`, `2`, `3`, `4`, `8`, `9`, `14`, `15`, `16` | `4 min 45 s` |
+| **Alberto Villalba Figueroa** | QA, Pruebas en Campo y Soporte | `6`, `7`, `10` | `1 min 45 s` |
+| **Edgar Vázquez García** | Dirección de Tecnología e Implementación | `5`, `11`, `12`, `13` | `2 min 35 s` |
+| **Total exposición** | **16 slides principales (12 puntos de rúbrica)** | **`1` a `16` (+ `17–20` ocultas)** | **`9 min 05 s`** |
 
 ---
 
-## Lámina 0 · Portada (`15 s` · Gerardo)
+## Slide 1 · Portada (`15 s` · Gerardo)
 
 **Título en pantalla:** Itinera
 **Subtítulo:** Mantenimiento preventivo para motocicletas ligeras (`110–250 cc`)
@@ -34,7 +34,7 @@
 
 ---
 
-## Lámina 1A · Manifiesto minimalista (`15 s` · Gerardo)
+## Slide 2 · Manifiesto minimalista (`15 s` · Gerardo)
 
 *Layout en slide: fondo blanco puro `#FFFFFF`, isotipo circular carbón arriba y **una sola frase centrada de alto impacto** en tipografía grande (`Satoshi Bold`, 40–44 pt) con enorme aire alrededor y 1 micro-píldora discreta debajo.*
 
@@ -46,7 +46,7 @@
 
 ---
 
-## Lámina 1B · Punto 1: Introducción y entorno (`35 s` · Gerardo)
+## Slide 3 · Introducción y entorno (Punto 1 · `35 s` · Gerardo)
 
 **Título en pantalla:** 10.55 millones de motos circulan en México sin control preventivo simple
 
@@ -62,7 +62,7 @@
 
 ---
 
-## Lámina 2 · Punto 2: Problema o necesidad (`40 s` · Gerardo)
+## Slide 4 · Problema o necesidad (Punto 2 · `40 s` · Gerardo)
 
 **Título en pantalla:** 57% cuida su moto de memoria o hasta que falla; 0% usa una app
 
@@ -76,7 +76,7 @@
 
 ---
 
-## Lámina 3 · Punto 3: Solución y núcleo de software (`45 s` · Edgar)
+## Slide 5 · Solución y núcleo de software (Punto 3 · `45 s` · Edgar)
 
 **Título en pantalla:** Proyecta 5 piezas críticas sin pedir kilómetros ni internet gracias a SQLite local
 
@@ -98,7 +98,7 @@
 
 ---
 
-## Lámina 4 · Punto 4: Mercado y su tamaño (`35 s` · Alberto)
+## Slide 6 · Mercado y su tamaño (Punto 4 · `35 s` · Alberto)
 
 **Título en pantalla:** Mercado nacional digital (10.55M motos) + 213 comercios medidos en Xalapa
 
@@ -114,7 +114,7 @@
 
 ---
 
-## Lámina 5 · Punto 5: Factibilidad en el entorno y tendencias (`30 s` · Alberto)
+## Slide 7 · Factibilidad en el entorno y tendencias (Punto 5 · `30 s` · Alberto)
 
 **Título en pantalla:** Cuatro tendencias reales respaldan el lanzamiento multiplataforma en 2027
 
@@ -129,7 +129,7 @@
 
 ---
 
-## Lámina 6 · Punto 6: Competencia y propuesta de valor (`35 s` · Gerardo)
+## Slide 8 · Competencia y propuesta de valor (Punto 6 · `35 s` · Gerardo)
 
 **Título en pantalla:** Ninguna app proyecta desgaste con odómetro roto ni enlaza descuentos locales
 
@@ -146,7 +146,7 @@
 
 ---
 
-## Lámina 7 · Punto 7: Modelo de negocio y estructura (`45 s` · Gerardo)
+## Slide 9 · Modelo de negocio y estructura (Punto 7 · `45 s` · Gerardo)
 
 **Título en pantalla:** Modelo mixto (Gratis + Pro $49 + Comercios $399 o $35/venta) en S.A.S. remota
 
@@ -166,7 +166,7 @@
 
 ---
 
-## Lámina 8 · Punto 8: Clientes y resultados del estudio de mercado (`40 s` · Alberto)
+## Slide 10 · Clientes y resultados del estudio de mercado (Punto 8 · `40 s` · Alberto)
 
 **Título en pantalla:** El piloto en Xalapa (`n = 14`) validó el producto y definió el modelo mixto + iOS
 
@@ -184,7 +184,7 @@
 
 ---
 
-## Lámina 9A · Punto 9: Prototipo — Experiencia del motociclista (`35 s` · Edgar)
+## Slide 11 · Prototipo — Experiencia del motociclista (Punto 9 · `35 s` · Edgar)
 
 **Título en pantalla:** Prototipo navegable probado en usuarios: del alta en 30 s al semáforo 2D interactivo
 
@@ -198,7 +198,7 @@
 
 ---
 
-## Lámina 9B · Punto 9: Prototipo — Avisos, comercios y plan Pro (`30 s` · Edgar)
+## Slide 12 · Prototipo — Avisos, comercios y plan Pro (Punto 9 · `30 s` · Edgar)
 
 **Título en pantalla:** Toque semanal en pantalla bloqueada, canje comprobable en mostrador e Itinera Pro
 
@@ -212,7 +212,7 @@
 
 ---
 
-## Lámina 10 · Punto 10: Requisitos técnicos (`35 s` · Edgar)
+## Slide 13 · Requisitos técnicos (Punto 10 · `35 s` · Edgar)
 
 **Título en pantalla:** Operación remota en Xalapa (`9.15/10`), cumplimiento legal completo y soporte en 3 capas
 
@@ -227,7 +227,7 @@
 
 ---
 
-## Lámina 11A · Punto 11: Finanzas — Inversión, flujos y balances (`40 s` · Gerardo)
+## Slide 14 · Finanzas — Inversión, flujos y balances (Punto 11 · `40 s` · Gerardo)
 
 **Título en pantalla:** Inversión de $410,000 con inflación (+6%/+4%), estacionalidad y 1 plaza en Año 3
 
@@ -246,7 +246,7 @@
 
 ---
 
-## Lámina 11B · Punto 11: Finanzas — Evaluación sin números felices (`35 s` · Gerardo)
+## Slide 15 · Finanzas — Evaluación sin números felices (Punto 11 · `35 s` · Gerardo)
 
 **Título en pantalla:** Tiempo completo desde Mes 1 destruye valor (-$137k); Media Jornada Año 1 logra TIR 15.08%
 
@@ -261,7 +261,7 @@
 
 ---
 
-## Lámina 12 · Punto 12: Conclusiones de factibilidad (`35 s` · Gerardo)
+## Slide 16 · Conclusiones de factibilidad (Punto 12 · `35 s` · Gerardo)
 
 **Título en pantalla:** Factible en mercado, técnica y finanzas — condicionado a cerrar campo B2B y disciplina
 
@@ -279,7 +279,7 @@
 
 ## Apéndice oculto · Respaldo para Preguntas y Respuestas (`10 min` Q&A)
 
-### Respaldo A · Desglose de costos reales y sensibilidad de oficina física
+### Slide 17 (Oculta) · Respaldo A · Desglose de costos reales y sensibilidad de oficina física
 
 | Rubro mensual Año 1 (desde Mes 3) | Media Jornada (Rec.) | Tiempo Completo (Estrés) |
 | :--- | :---: | :---: |
@@ -294,7 +294,7 @@
 **Sensibilidad de oficina física en Xalapa (`$3,600–$8,000/mes`):** subiría el gasto fijo en **`+$1,800` a `+$6,200/mes`** (+`50` a `173` suscriptores Pro extra).
 **Fondeo gradual y margen honesto:** `$14,745` en `t=0` + reserva `$395,255` liberada por hitos en `19` meses (socios + convocatorias semilla UV/SEDECOP, `$0` deuda). El VPN (`+$16,183`, ~`4%` de la inversión) deja margen estrecho: exige mantener media jornada todo el Año 1 y condicionar la plaza del Año 3.
 
-### Respaldo B · Balances Generales cuadrados (`Diff = $0.00` en 4 cortes)
+### Slide 18 (Oculta) · Respaldo B · Balances Generales cuadrados (`Diff = $0.00` en 4 cortes)
 
 | Cuenta (MXN) | Balance Inicial | Cierre Año 1 | Cierre Año 2 | Cierre Año 3 |
 | :--- | :---: | :---: | :---: | :---: |
@@ -305,13 +305,13 @@
 | Capital social + resultados acumulados | `$410,000` | `$142,557` | `$68,595` | `$530,364` |
 | **Total Pasivo + Capital** | **`$410,000`** | **`$142,557`** | **`$68,595`** | **`$530,364`** |
 
-### Respaldo C · Churn (`8%–12%/mes`), anti-fuga de códigos y 4 motores sin agencia
+### Slide 19 (Oculta) · Respaldo C · Churn (`8%–12%/mes`), anti-fuga de códigos y 4 motores sin agencia
 
 - **Ancla real de retención Pro vs. bonos:** la permanencia en Pro se sostiene en **multimoto (`2+` motos, `35.7%` piloto) y respaldo en nube con fotos** (pierden continuidad al cancelar); la silueta 2D y el planeador de ahorro actúan como bonos de conversión, complementados por el plan anual (`$449`/`$479`).
 - **Control de fuga de códigos en mostrador:** `$35/venta` es solo rampa temporal para talleres pequeños; la **cuota fija principal (`$399/mes`, `~$344` netos = ~10 usuarios Pro)** elimina el incentivo a ocultar códigos y vincula el canje al historial verificado del motociclista.
 - **4 motores sin nómina de marketing en Año 1:** (1) 2–3 videos cortos orgánicos/semana (Alberto/Gerardo), (2) ASO *"Itinera: Mantenimiento de Moto"* + grupos motociclistas, (3) bucle físico (resumen exportable gratis + carteles QR en talleres), (4) pauta selectiva solo a videos ganadores + micro-creadores (`$2,500` base + `10%` variable).
 
-### Respaldo D · Densidad hiperlocal Xalapa, cierre de campo y kits QR
+### Slide 20 (Oculta) · Respaldo D · Densidad hiperlocal Xalapa, cierre de campo y kits QR
 
 - **Circuito hiperlocal Xalapa (Meses 4–6 para entregar los `10` clientes gratis):** no depende de tráfico nacional de TikTok; concentra descargas locales mediante **carteles QR en los 25–30 talleres piloto**, comunidad **UV Xalapa** y **grupos locales de repartidores y motociclistas**.
 - **Fórmula muestral B2C (`N = 40,000`, `95%` confianza):** `n = 381` (`e = 5%`), `n = 196` (`e = 7%`), `n = 96` (`e = 10%` exploratorio; abajo de `96` solo estadística descriptiva).

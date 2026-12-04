@@ -1,6 +1,6 @@
 # Prototipo de Presentación — Proyecto Itinera
 
-**Duración objetivo:** `9 min 05 s` (máximo `10:00 min`, dejando `55 s` de colchón para cambios de expositor) + `10:00 min` de preguntas y respuestas con **4 láminas ocultas de respaldo**.
+**Duración objetivo:** `9 min 30 s` (máximo `10:00 min`, dejando `30 s` de colchón para cambios de expositor) + `10:00 min` de preguntas y respuestas con **3 láminas ocultas de respaldo**.
 
 **Principio visual (minimalista + context-free):**
 - **Estética espejo del prototipo:** fondo blanco puro (`#FFFFFF`), bloques suaves tintados sin borde (`#F4F5F7`), botones/píldoras en carbón (`#141518`), tipografía `Satoshi` (`tabular-nums`) y color reservado exclusivamente al semáforo (`#2D935C` bien, `#D98A16` precaución, `#D94444` alerta).
@@ -10,10 +10,10 @@
 
 | Expositor | Rol real en Itinera | Slides asignadas | Tiempo total |
 | :--- | :--- | :--- | :---: |
-| **Gerardo Abraham Barrón Gómez** | Dirección General, Producto y Comercial | `1`, `2`, `3`, `4`, `8`, `9`, `14`, `15`, `16` | `4 min 45 s` |
+| **Gerardo Abraham Barrón Gómez** | Dirección General, Producto y Comercial | `1`, `2`, `3`, `4`, `8`, `9`, `14`, `15`, `16`, `17` | `5 min 10 s` |
 | **Alberto Villalba Figueroa** | QA, Pruebas en Campo y Soporte | `6`, `7`, `10` | `1 min 45 s` |
 | **Edgar Vázquez García** | Dirección de Tecnología e Implementación | `5`, `11`, `12`, `13` | `2 min 35 s` |
-| **Total exposición** | **16 slides principales (12 puntos de rúbrica)** | **`1` a `16` (+ `17–20` ocultas)** | **`9 min 05 s`** |
+| **Total exposición** | **17 slides principales (12 puntos de rúbrica)** | **`1` a `17` (+ `18–20` ocultas)** | **`9 min 30 s`** |
 
 ---
 
@@ -227,7 +227,27 @@
 
 ---
 
-## Slide 14 · Finanzas — Inversión, flujos y balances (Punto 11 · `40 s` · Gerardo)
+## Slide 14 · Finanzas — Gastos mensuales fijos (Punto 11 · `25 s` · Gerardo)
+
+**Título en pantalla:** Gasto fijo mensual de $32,061 en Media Jornada Año 1 (vs. $46,434 Tiempo Completo)
+
+| Rubro mensual Año 1 (desde Mes 3) | Media Jornada (Rec.) | Tiempo Completo (Estrés) |
+| :--- | :---: | :---: |
+| Nómina 3 socios + IMSS (CONASAMI 2026 / Art. 29 LSS) | `$21,561` | `$35,934` |
+| Despacho contable externo (RESICO-PM, nómina, IMSS) | `$3,500` | `$3,500` |
+| Difusión fija base (`+ 10%` variable sobre ingresos) | `$2,500` | `$2,500` |
+| Nube, CI macOS, dominio/correo, 2 IA comerciales, tiendas | `$2,200` | `$2,200` |
+| Teletrabajo NOM-037 (`$600` luz + `$1,200` internet) | `$1,800` | `$1,800` |
+| Traslados locales Xalapa (`$350`) + papelería de campo (`$150`) | `$500` | `$500` |
+| **Total fijo mensual Año 1 (Mes 3–12)** | **`$32,061`** | **`$46,434`** |
+
+**Sensibilidad de oficina física (`$3,600–$8,000/mes`):** subiría el gasto fijo en `+$1,800` a `+$6,200/mes` (+`50` a `173` Pro extra). **Fondeo gradual:** `$14,745` en `t=0` + reserva `$395,255` por hitos en `19` meses (socios + capital semilla UV/SEDECOP, `$0` deuda).
+
+> **Apoyo oral (25 s):** Antes de ver flujos y VPN, aquí está en qué se va cada peso mensual: nómina legal en media jornada, contador, difusión, nube/IA, teletrabajo NOM-037 y campo local.
+
+---
+
+## Slide 15 · Finanzas — Inversión, flujos y balances (Punto 11 · `40 s` · Gerardo)
 
 **Título en pantalla:** Inversión de $410,000 con inflación (+6%/+4%), estacionalidad y 1 plaza en Año 3
 
@@ -246,7 +266,7 @@
 
 ---
 
-## Slide 15 · Finanzas — Evaluación sin números felices (Punto 11 · `35 s` · Gerardo)
+## Slide 16 · Finanzas — Evaluación sin números felices (Punto 11 · `35 s` · Gerardo)
 
 **Título en pantalla:** Tiempo completo desde Mes 1 destruye valor (-$137k); Media Jornada Año 1 logra TIR 15.08%
 
@@ -261,7 +281,7 @@
 
 ---
 
-## Slide 16 · Conclusiones de factibilidad (Punto 12 · `35 s` · Gerardo)
+## Slide 17 · Conclusiones de factibilidad (Punto 12 · `35 s` · Gerardo)
 
 **Título en pantalla:** Factible en mercado, técnica y finanzas — condicionado a cerrar campo B2B y disciplina
 
@@ -279,22 +299,7 @@
 
 ## Apéndice oculto · Respaldo para Preguntas y Respuestas (`10 min` Q&A)
 
-### Slide 17 (Oculta) · Respaldo A · Desglose de costos reales y sensibilidad de oficina física
-
-| Rubro mensual Año 1 (desde Mes 3) | Media Jornada (Rec.) | Tiempo Completo (Estrés) |
-| :--- | :---: | :---: |
-| Nómina 3 socios + IMSS (CONASAMI 2026 / Art. 29 LSS) | `$21,561` | `$35,934` |
-| Despacho contable externo (RESICO-PM, nómina, IMSS) | `$3,500` | `$3,500` |
-| Difusión fija base (`+ 10%` variable sobre ingresos) | `$2,500` | `$2,500` |
-| Nube, CI macOS, dominio/correo, 2 IA comerciales, tiendas | `$2,200` | `$2,200` |
-| Teletrabajo NOM-037 (`$600` luz + `$1,200` internet) | `$1,800` | `$1,800` |
-| Traslados locales Xalapa (`$350`) + papelería de campo (`$150`) | `$500` | `$500` |
-| **Total fijo mensual Año 1 (Mes 3–12)** | **`$32,061`** | **`$46,434`** |
-
-**Sensibilidad de oficina física en Xalapa (`$3,600–$8,000/mes`):** subiría el gasto fijo en **`+$1,800` a `+$6,200/mes`** (+`50` a `173` suscriptores Pro extra).
-**Fondeo gradual y margen honesto:** `$14,745` en `t=0` + reserva `$395,255` liberada por hitos en `19` meses (socios + convocatorias semilla UV/SEDECOP, `$0` deuda). El VPN (`+$16,183`, ~`4%` de la inversión) deja margen estrecho: exige mantener media jornada todo el Año 1 y condicionar la plaza del Año 3.
-
-### Slide 18 (Oculta) · Respaldo B · Balances Generales cuadrados (`Diff = $0.00` en 4 cortes)
+### Slide 18 (Oculta) · Respaldo A · Balances Generales cuadrados (`Diff = $0.00` en 4 cortes)
 
 | Cuenta (MXN) | Balance Inicial | Cierre Año 1 | Cierre Año 2 | Cierre Año 3 |
 | :--- | :---: | :---: | :---: | :---: |
@@ -305,13 +310,13 @@
 | Capital social + resultados acumulados | `$410,000` | `$142,557` | `$68,595` | `$530,364` |
 | **Total Pasivo + Capital** | **`$410,000`** | **`$142,557`** | **`$68,595`** | **`$530,364`** |
 
-### Slide 19 (Oculta) · Respaldo C · Churn (`8%–12%/mes`), anti-fuga de códigos y 4 motores sin agencia
+### Slide 19 (Oculta) · Respaldo B · Churn (`8%–12%/mes`), anti-fuga de códigos y 4 motores sin agencia
 
 - **Ancla real de retención Pro vs. bonos:** la permanencia en Pro se sostiene en **multimoto (`2+` motos, `35.7%` piloto) y respaldo en nube con fotos** (pierden continuidad al cancelar); la silueta 2D y el planeador de ahorro actúan como bonos de conversión, complementados por el plan anual (`$449`/`$479`).
 - **Control de fuga de códigos en mostrador:** `$35/venta` es solo rampa temporal para talleres pequeños; la **cuota fija principal (`$399/mes`, `~$344` netos = ~10 usuarios Pro)** elimina el incentivo a ocultar códigos y vincula el canje al historial verificado del motociclista.
 - **4 motores sin nómina de marketing en Año 1:** (1) 2–3 videos cortos orgánicos/semana (Alberto/Gerardo), (2) ASO *"Itinera: Mantenimiento de Moto"* + grupos motociclistas, (3) bucle físico (resumen exportable gratis + carteles QR en talleres), (4) pauta selectiva solo a videos ganadores + micro-creadores (`$2,500` base + `10%` variable).
 
-### Slide 20 (Oculta) · Respaldo D · Densidad hiperlocal Xalapa, cierre de campo y kits QR
+### Slide 20 (Oculta) · Respaldo C · Densidad hiperlocal Xalapa, cierre de campo y kits QR
 
 - **Circuito hiperlocal Xalapa (Meses 4–6 para entregar los `10` clientes gratis):** no depende de tráfico nacional de TikTok; concentra descargas locales mediante **carteles QR en los 25–30 talleres piloto**, comunidad **UV Xalapa** y **grupos locales de repartidores y motociclistas**.
 - **Fórmula muestral B2C (`N = 40,000`, `95%` confianza):** `n = 381` (`e = 5%`), `n = 196` (`e = 7%`), `n = 96` (`e = 10%` exploratorio; abajo de `96` solo estadística descriptiva).

@@ -122,8 +122,8 @@
 | :--- | :--- | :--- |
 | **Auge de moto utilitaria y reparto** | `85.7%` en piloto rueda 5 a 7 días/semana | Mayor frecuencia de aceite, cadena/banda y frenos |
 | **Base iPhone relevante en México** | `25%` nacional (StatCounter) · `28.6%` en piloto | Lanzamiento simultáneo Android + iOS desde el Mes 3 |
-| **Cultura de auto-mantenimiento (DIY)** | `50%` hace su propio cambio de aceite en casa | Incluimos **refaccionarias** además de talleres |
-| **Barreras bajas para startups formales** | Comisión reducida `15%` (Google/Apple) + S.A.S. en línea `$0` notarial | Arranque legal completo con `$14,745` iniciales únicos |
+| **Mantenimiento en casa y refaccionarias** | `50%` cambia su propio aceite en casa | Incluimos **refaccionarias** además de talleres para captar esa mitad de compras |
+| **Menor costo para arrancar formalmente** | Comisión reducida `15%` (Google/Apple) + S.A.S. en línea `$0` notario | Apertura legal y técnica completa acotada a `$14,745` iniciales únicos |
 
 > **Apoyo oral (30 s):** Las condiciones del mercado y las tarifas preferenciales de tiendas para pequeños desarrolladores hacen viable lanzar una app formal sin inversión pesada en infraestructura.
 
@@ -176,7 +176,7 @@
 | **Aprobación semáforo y resumen exportable** | **100%** (`76.9%` toque semanal) | Conservados gratis como núcleo diferenciador |
 | **Uso de iPhone** | **28.6%** (`71.4%` Android) | Cambio a desarrollo multiplataforma desde v1.0 |
 | **Sensibilidad al precio (`n = 10` pagarían)** | **80% mensual** · `50%` `$35–$75+` · `50%` `<$20` | Descarta muro de pago inicial → modelo **Gratis + Pro `$49`** |
-| **Auto-mantenimiento y descuentos locales** | **50% DIY** · **100%** usaría descuentos | Incorporación explícita de **refaccionarias** además de talleres |
+| **Mantenimiento en casa y descuentos locales** | **50% en casa** · **100%** usaría descuentos | Incorporación explícita de **refaccionarias** además de talleres |
 
 *Transparencia metodológica: muestra piloto exploratoria (`14` válidos tras depurar pruebas); ampliación B2C (`n = 96 / 196 / 381`) y entrevistas presenciales B2B en Xalapa en curso.*
 

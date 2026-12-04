@@ -8,7 +8,13 @@
  * aparece en el enlace entre `/d/` y `/view`). Si dejas un ID vacío (''), el script insertará
  * un encabezado marcador de posición para que subas la imagen manualmente en Google Forms.
  */
-const CAPTURAS_A_DRIVE_IDS = { 1: '', 2: '', 3: '', 4: '', 5: '' };
+const CAPTURAS_A_DRIVE_IDS = { 
+  1: '18fFm5-OmLByhO9EupPgsVcS-SFZ5_Eto', 
+  2: '1WTTmiUQrObKS2-xAMWXzzkPmIKRD6IIO', 
+  3: '1sFbGH7yMkUb321Q51YbRxZxbO0i3YwBd', 
+  4: '1ikyg3YQIhG6YTfBpEGqAvn6yd7TiHYDD', 
+  5: '1AQxbi1xKK2l8rjHLXzVYIg2QumV_zMrL' 
+};
 
 function crearEncuestaMotociclistasItinera() {
   const form = FormApp.create('Cuidado y mantenimiento de motocicletas en Xalapa');

@@ -9,7 +9,11 @@
  * script insertará un encabezado marcador de posición para que subas la imagen manualmente en
  * Google Forms.
  */
-const CAPTURAS_B_DRIVE_IDS = { 2: '', 5: '', 6: '' };
+const CAPTURAS_B_DRIVE_IDS = { 
+  2: '1WTTmiUQrObKS2-xAMWXzzkPmIKRD6IIO', 
+  5: '1AQxbi1xKK2l8rjHLXzVYIg2QumV_zMrL', 
+  6: '1gAfTddvi6b-cRlXpMQg317U_lyTGccI9' 
+};
 
 function crearFormularioTalleresItinera() {
   const form = FormApp.create('Itinera: formulario para talleres y refaccionarias de Xalapa');

@@ -1,40 +1,40 @@
 # CONTEXT
 
-Directorio central de enrutamiento y contexto para los agentes y colaboradores. Leer este archivo primero.
+Punto de entrada del repositorio **Itinera**. Leer antes de planear o ejecutar trabajo.
 
-## Archivos de referencia
-- [DESIGN.md](DESIGN.md): Directrices de diseño de interfaz (colores, tipografía, componentes y espaciados).
-- [PROGRESS.md](PROGRESS.md): Estado actual del proyecto, tareas pendientes, próximos pasos y tickets en curso.
-- [DOMAIN.md](DOMAIN.md): Diccionario canónico del dominio: qué es cada entidad/regla, en qué fase entra (MVP/Fase 1/Fase 2/Excluido), por qué se contempla y qué valor aporta.
-- [INFRASTRUCTURE.md](INFRASTRUCTURE.md): Configuración del entorno de desarrollo, servicios, base de datos y despliegue.
-- [ROUTES.md](ROUTES.md): Mapa de navegación, pantallas de la aplicación móvil y reglas de acceso.
-- [academic/SPECIFICATION.md](academic/SPECIFICATION.md): Especificación académica refinada, reconciliada y auditada del problema, alcance MVP y modelo monetario.
-- [academic/DRAFT_NOTES.md](academic/DRAFT_NOTES.md): Borrador histórico de la actividad inicial y bitácora de retroalimentación docente y del equipo.
-- [academic/MARKET_STUDY.md](academic/MARKET_STUDY.md): Estudio de Mercado operativo de Itinera (`TASK 1–5` incorporados en el ticket `003`, fuentes secundarias verificadas, dos instrumentos de campo B2C/B2B, cálculo muestral y bibliografía).
-- [academic/TECHNICAL_STUDY.md](academic/TECHNICAL_STUDY.md): Estudio Técnico de Itinera (macro/microlocalización en Xalapa, procesos SDLC/ASME, cursograma analítico, marco legal y reconciliación con el Estudio Organizacional).
-- [reference/DESIGN_THINKING.md](reference/DESIGN_THINKING.md): Monografía teórico-práctica sobre Design Thinking y su aplicación crítica en Itinera.
-- [reference/BUSINESS_MODEL_CANVAS.md](reference/BUSINESS_MODEL_CANVAS.md): Monografía del Business Model Canvas en 3 horizontes alineada a `SPECIFICATION.md` y `DOMAIN.md`.
-- [reference/MARKET_STUDY.md](reference/MARKET_STUDY.md): Monografía teórico-práctica sobre Estudio de Mercado, muestreo estadístico y aplicación al dominio de Itinera.
+## Mapa de archivos
 
-## Proyecto
-- **Itinera:** Plataforma móvil orientada a la gestión y seguimiento del mantenimiento preventivo y correctivo de vehículos. **MVP acotado a motocicletas ligeras urbanas, de trabajo y motonetas (`110–250cc`, extensible vía plantilla personalizada)** mediante bitácora de baja fricción, proyección algorítmica y semáforo de 5 consumibles.
-- **Enfoque actual:** Consolidación de dominio, reconciliación documental tras auditoría *Venture-Killer* y definición de arquitectura inicial.
-- **Alcance posterior:** Escalamiento local con promociones trazables (Fase 1), expansión a automóviles, sincronización cloud y micro-flotillas B2B (Fase 2).
+- [DOMAIN.md](DOMAIN.md): entidades, fases, fórmulas de desgaste, plantillas de intervalos y exclusiones.
+- [ROUTES.md](ROUTES.md): rutas, guards, pantallas, notificaciones y vistas diferidas de Fase 1.
+- [PROGRESS.md](PROGRESS.md): estado actual, trabajo en curso y próximos pasos.
+- [`../deliverables/`](../deliverables/): única fuente de verdad de los entregables académicos (`ESTUDIO_DE_MERCADO.md`, `ESTUDIO_TECNICO.md`, `ESTUDIO_TECNICO_FINANCIERO.md`, `LOG_RETROALIMENTACION.md`).
+- [`../prototype/`](../prototype/README.md): prototipo móvil interactivo (datos simulados en Xalapa) y capturas `390×844`.
+- [`../scripts/forms/`](../scripts/forms/README.md): generadores de Google Forms para el levantamiento de campo.
 
-## Stack tecnológico
-- **Plataforma móvil:** *Por definir* (decisión estratégica de MVP: **Android-First**).
-- **Backend y persistencia:** *Por definir* (decisión estratégica de MVP: **Local-First / SQLite** en dispositivo, sin costes cloud iniciales).
-- **Herramientas de diseño y UI:** *Por definir* (fuentes, iconos y sistema de diseño).
+## Alcance por fases
 
-## Reglas generales (Ground Rules)
-- La documentación del repositorio y especificaciones técnicas se redactan en español para fácil colaboración del equipo.
-- Los mensajes de commit se redactan en inglés siguiendo Conventional Commits, con descripciones claras de los cambios.
-- Diseño enfocado en dispositivos móviles (mobile-first).
-- Alcance progresivo y validado por etapas (sin modificaciones a componentes o módulos fuera del ticket en curso).
+- **Fase 0 (MVP):** 1 motocicleta principal gratuita (`110–250 cc`, cadena o CVT, plantilla personalizada abierta a otras cilindradas), Android-First, Local-First (SQLite), `$0` en nube.
+- **Fase 1 (`>1,000–2,000` MAU locales):** promociones pagadas etiquetadas para talleres/refaccionarias tras prueba por volumen, vinculación ligera opt-in (`WorkshopLink`) y plan opcional `PlusSubscription` (`2+` motos personales + respaldo en nube).
+- **Fase 2 (`>10,000+` MAU multi-ciudad):** micro-flotillas B2B (`2–15` motos), patrocinios técnicos de distribuidores y apertura a automóviles / iOS.
+
+## Stack actual
+
+- **Prototipo (`prototype/`):** Bun, Vite 8, Vue 3, TypeScript, Vue Router, UnoCSS, Reka UI.
+- **Aplicación final (MVP):** *por definir* bajo restricción **Android-First + SQLite Local-First**.
+- **Automatización de encuestas (`scripts/forms/`):** Google Apps Script (V8) + verificador en Node.
+
+## Reglas generales
+
+- Documentación y especificaciones en **español**, directas y sin relleno.
+- Entregables en `deliverables/` siguen las reglas de [`.claude/skills/human-prose/SKILL.md`](../.claude/skills/human-prose/SKILL.md).
+- Mensajes de commit en **inglés**, Conventional Commits, con cuerpo claro.
+- Diseño mobile-first; cambios acotados al alcance del ticket o instrucción activa.
 
 ## Roles de agentes
-- **Router:** Rastrea el progreso del proyecto, actúa como referente del dominio, elabora y desglosa tareas en tickets (`.tickets/`) y coordina a los subagentes. Sus directivas residen en la skill de router.
-- **Workers:** Subagentes encargados de la implementación de tareas específicas, ejecutando un ticket a la vez y apegándose estrictamente al alcance definido.
-- **Reviewer:** El usuario y los integrantes del equipo. Revisan el código generado, validan los criterios de aceptación y autorizan los cambios.
-- Los workers no deben modificar archivos fuera del alcance especificado en su ticket.
-- El router solo da por aceptado un ticket cuando se cumplen todas las verificaciones establecidas en su especificación (`spec.md`), no únicamente por el autoreporte del worker.
+
+- **Router (`Gemini 4 Neon`, High):** rastrea el proyecto, domina el dominio, **redacta y mantiene directamente la documentación, entregables y archivos de `.routing/` y `.claude/skills/`**, crea tickets de ingeniería/tareas mecánicas y valida a los workers.
+- **Workers (delegados por ticket):** ejecutan código, scripts y tareas mecánicas sin tocar archivos fuera de su `Scope`:
+  - **`Gemini 4 Hydrogen` (Medium):** implementación estándar, scripts y tareas mecánicas.
+  - **`Gemini 4 Neon` (Medium):** implementación compleja, arquitectura de código o depuración difícil.
+- **Reviewer:** el usuario y el equipo.
+- **Tickets efímeros:** los tickets viven en `.tickets/<id>-<slug>/` solo mientras están activos y se eliminan al aceptarse (Git conserva el historial).

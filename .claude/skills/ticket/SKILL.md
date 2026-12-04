@@ -1,75 +1,59 @@
 ---
 name: ticket
-description: Create a Palabrario ticket (task.md and spec.md) in .tickets/. Use when a request must be handed to a worker agent. The ticket must be so clear and specific that a less capable agent can follow it without guessing.
+description: Crea un ticket de Itinera (task.md y spec.md) en .tickets/ para delegar desarrollo, scripts o tareas mecánicas a un worker sin ambigüedades.
 ---
 
-# Ticket
+# Ticket — Itinera
 
-A ticket is a folder in `.tickets/` with two files: `task.md` (what to do) and `spec.md` (how to check it is done). The worker is often a less capable model that hallucinates or diverges when anything is unclear. Your job is to remove every ambiguity before the ticket is handed out.
+Un ticket es una carpeta temporal en `.tickets/<id>-<slug>/` con dos archivos: `task.md` (qué hacer) y `spec.md` (cómo comprobar que quedó bien). Los tickets son solo para **código, prototipo, scripts y tareas mecánicas**; la documentación la mantiene directamente el router. Al aceptarse, la carpeta del ticket se elimina.
 
-## Before writing: ask the user
+## Antes de escribir
 
-If anything is unclear, **ask the user before writing the ticket**. Do not guess, and do not fill gaps with assumptions. Ask when:
-- The goal, the expected output, or the success criteria are not exact.
-- You do not know which files may be touched, or which must not be touched.
-- A file path, name, section, or term is uncertain.
-- The request could be read in two ways.
-- The scope looks too large for one ticket.
-- The request conflicts with the ground rules in [CONTEXT.md](../../../.routing/CONTEXT.md).
+Si algo no está claro, **pregunta al usuario antes de redactar el ticket**:
+- Objetivo, salida esperada o criterio de éxito impreciso.
+- Archivos permitidos o protegidos inciertos.
+- Alcance demasiado grande para un solo ticket.
+- Conflicto con las reglas de [CONTEXT.md](../../../.routing/CONTEXT.md) o [DOMAIN.md](../../../.routing/DOMAIN.md).
 
-Ask short, specific questions, and wait for the answers. Only write the ticket when you can state the task without any "maybe" or "probably".
+## Carpeta y nombre
 
-## Folder and naming
+- Ruta: `.tickets/<id>-<slug>/`
+- `<id>`: siguiente número de tres dígitos libre (`001`, `002`, …). Si `.tickets/` está vacío, continuar la numeración o iniciar en `001` según corresponda al ciclo actual.
+- `<slug>`: palabras en minúsculas separadas por guiones describiendo el resultado.
+- Estado inicial: `draft`.
 
-- Location: `.tickets/<id>-<slug>/`
-- `<id>`: the next free three-digit number (`001`, `002`, ...). List `.tickets/` to find it.
-- `<slug>`: lowercase words joined by hyphens that name the outcome.
-- New tickets start with status `draft`.
-- Examples: `.tickets/001-translate-domain-infrastructure/` and `.tickets/002-translate-interfaces/`.
+## Estructura de `task.md`
 
-## `task.md`
+1. **Título:** `# <id> — <resultado corto>`
+2. **Tabla de metadatos:** `ID`, `Status`, `Model`, `Role`, `Spec` (enlace a `spec.md`).
+3. **Scope:**
+   - `May create or edit`: rutas exactas.
+   - `May delete` *(si aplica)*: rutas exactas.
+   - `Must not touch`: rutas protegidas y siempre prohibir `git commit` / `git push` salvo instrucción explícita.
+4. **Inputs:** enlaces relativos únicamente a los archivos que el worker necesita leer, indicando la sección exacta si aplica.
+5. **Task:** pasos numerados en orden, un verbo de acción por paso. Decir explícitamente qué **no** hacer.
+6. **Verification:** una línea apuntando a `spec.md`.
+7. **Change log:** ruta de `changelog.md` dentro del ticket y qué debe registrar el worker.
 
-Use exactly this structure:
+## Estructura de `spec.md`
 
-1. **Title:** `# <id> — <short outcome>`
-2. **Metadata table** with these rows: ID, Status, Model, Role, Spec (a link to `spec.md`).
-3. **Scope**
-   - "May create or edit": exact file paths.
-   - "Must not touch": exact paths or folders. Always include the Go backend and any file the worker should not modify.
-4. **Inputs:** a link to each file the worker must read, using relative paths. List only what is needed. Name the exact section if only part of a file applies.
-5. **Task:** numbered steps in the order to do them.
-6. **Verification:** one line pointing to `spec.md`. The checks live there, not in `task.md`.
-7. **Change log:** where the worker writes `changelog.md` and exactly what it must record.
+- Lista de verificación con checks respondibles con **SÍ / NO**.
+- Cada check indica archivo, comando, conteo o salida exacta esperada.
+- Incluir siempre verificación de que los cambios no salieron del `Scope` y que no se crearon commits no autorizados.
 
-## `spec.md`
+## Reglas de redacción
 
-- A checklist of checks, each of which can be answered yes or no.
-- Each check names a file, a number, or a command and the expected result.
-- Prefer checks that can be run: a file exists, a count matches, a command exits with 0, a search returns nothing.
-- Include a check that changes stay inside the ticket's scope.
-- Include a check for the commit when one is made: docs-only or code-only as required, English, Conventional Commits, with a detailed body.
+- Un ticket, un resultado.
+- Rutas, nombres y números exactos; nunca "los archivos relevantes", "adecuado", "limpio", "etc.".
+- Indicar al worker que se detenga y registre bloqueos en `changelog.md` en lugar de adivinar.
+- Mantener el ticket corto para leerse de corrido.
 
-## Writing rules for the worker's sake
+## Selección de modelo
 
-- One ticket, one outcome. Split big tasks.
-- Use exact paths, exact names, exact numbers. Never "the relevant files" or "a few".
-- Write steps as commands: "Create", "Translate", "Run". One action per step.
-- Say what **not** to do. Weaker agents tend to add or summarize on their own.
-- Do not use vague words: "appropriate", "clean", "nice", "as needed", "etc.", "if possible".
-- Give a concrete example when a rule is not obvious.
-- Give the expected output for any command.
-- State the assumptions the worker must keep: language, terms to leave unchanged, naming rules.
-- Tell the worker to stop and record the problem in the change log instead of guessing.
-- Keep the whole ticket short enough to be read in one go.
+- **Implementación estándar, scripts y tareas mecánicas:** `Gemini 4 Hydrogen (Medium)`.
+- **Implementación compleja o lógica crítica:** `Gemini 4 Neon (Medium)`.
 
-## Model for the ticket
+## Después de escribir
 
-Set the Model row from the roles in CONTEXT.md:
-- Implementation: Claude Sonnet 5.5.
-- Documentation translation: Gemini 3.8 Flash, high thinking.
-
-## After writing
-
-1. Re-read the ticket once as if you were a weak agent. If you would have to guess anything, fix it or ask the user.
-2. Tell the user the ticket path and any open point.
-3. Do not hand out the ticket. The router does that after the user confirms.
+1. Releer `task.md` y `spec.md` verificando que un worker sin historial del hilo no tenga que adivinar nada.
+2. Informar al usuario la ruta del ticket y cualquier punto abierto antes de despacharlo.

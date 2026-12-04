@@ -1,14 +1,15 @@
 # DOMAIN
 
-Especificación del dominio de **Itinera**: entidades, fases, reglas matemáticas, intervalos base y exclusiones.
+Especificación del dominio de **Itinera**: tiers de producto, entidades, reglas operativas, exclusiones, fórmulas matemáticas e intervalos base.
 
-## 1. Fases y compuertas
+## 1. Arquitectura de producto y horizonte
 
-- **Fase 0 (MVP):** Android-First, Local-First (SQLite), `$0` en nube. Cubre **1 motocicleta principal gratuita** (`110–250 cc`, transmisión `cadena` o `CVT`, extensible a otras cilindradas con plantilla personalizada).
-- **Fase 1 (Escalamiento local):** se activa al sostener **`>1,000–2,000` MAU locales**. Habilita `MerchantPartner` (con prueba gratuita por volumen de `N` clientes comprobados; luego cuota mensual o pago por venta comprobada), `ContextualPromotion`, `CouponRedemption`, `WorkshopLink` (opt-in) y `PlusSubscription` (`2+` motos personales + respaldo en nube).
-- **Fase 2 (Escala regional / B2B):** se activa al superar **`>10,000+` MAU multi-ciudad**. Habilita `MicroFleetAccount` (`2–15` motos comerciales), `SupplierSponsorship` y expansión a automóviles / iOS.
+- **Versión gratuita (v1.0, lanzamiento Mes 3 — Multiplataforma Android + iOS, Local-First SQLite):** `$0` en servidores por usuario gratuito. Cubre **1 motocicleta principal** (`110–250 cc`, transmisión `cadena` o `CVT`, extensible a otras cilindradas con plantilla personalizada), 5 consumibles críticos, proyección dual por recorrido o tiempo (operativa con odómetro roto), confirmación semanal en 1 toque, resumen exportable gratuito y **cero publicidad invasiva (sin AdMob)**.
+- **Itinera Pro (`ProSubscription` — activa desde v1.0 / Mes 3 en todo México):** suscripción opcional de **`$49 MXN/mes`** (modalidad principal) o **`$449 MXN/año`** (opcional, ahorro ~2.5 meses para liquidez temprana y reducción de *churn*). Cobrada vía compras dentro de la app (`15%` comisión reducida en Google Play y App Store). Habilita `2+` motocicletas personales/familiares, respaldo ligero en la nube con fotos (`CloudBackup`), `InteractiveSilhouette2D` (SVG ligero) y `SavingsPlanner`.
+- **Comercios locales (`MerchantPartner` — piloto presencial Xalapa Meses 4–5, facturación desde Mes 6; portal web de autoservicio multi-ciudad en Año 2–3):** promociones contextuales para **talleres (`SCIAN 811492`) y refaccionarias (`SCIAN 468311`)** con prueba gratuita por volumen (`N` clientes comprobados) y luego `$399 MXN/mes` o pago por venta comprobada vía SPEI + CFDI 4.0. Validación de códigos mediante enlace web ligero en el celular del encargado, más kit físico con código QR en mostrador (PDF autodescargable en plazas foráneas).
+- **Horizonte diferido (Año 3+):** evaluación de automóviles solo tras consolidar B2C y comercios. **Micro-flotillas comerciales y patrocinios quedan fuera del alcance inicial.**
 
-## 2. Entidades del MVP (Fase 0)
+## 2. Entidades Base Gratuita (v1.0 — SQLite local)
 
 | Entidad | Definición y atributos clave |
 | :--- | :--- |
@@ -20,45 +21,51 @@ Especificación del dominio de **Itinera**: entidades, fases, reglas matemática
 | `WeeklyCheckIn` | Notificación semanal en 1 toque sin kilómetros: *"¿Usaste tu moto como siempre esta semana? [Sí] [Menos] [Más]"*. Ajusta la media móvil de uso. |
 | `MaintenanceLog` | Registro de servicio: fecha, consumible(s) atendido(s), tipo (`Preventivo` \| `Correctivo`), modalidad (`DIY` \| taller en texto libre), odómetro, costo opcional, nota breve y foto local opcional. |
 | `SurgicalAlert` | Notificación local emitida solo al cruzar umbral `Amarillo` o `Rojo` bajo regla dual (km o tiempo). |
-| `ExportableSummary` | Resumen legible y 100% gratuito generado localmente con el estado actual y el historial de `MaintenanceLog`. |
+| `ExportableSummary` | Resumen legible y 100% gratuito generado localmente con el estado actual y el historial de `MaintenanceLog` (incluye marca discreta de Itinera para recomendación orgánica). |
 | `HomeWorkshopTag` | Taller habitual guardado localmente (texto libre o escaneo de QR estático con nombre y contacto). Habilita *"Agendar con mi taller"* (WhatsApp/llamada) sin servidor ni envío de datos. |
 
-## 3. Entidades de Fase 1 y Fase 2
+## 3. Entidades Itinera Pro (v1.0) y Comercios Locales
 
-| Entidad | Fase | Definición |
+| Entidad | Alcance | Definición |
 | :--- | :--- | :--- |
-| `MerchantPartner` | Fase 1 | Taller, refaccionaria o negocio mixto (nombre, giro, zona, WhatsApp y esquema: cuota mensual o pago por venta comprobada). Entra con prueba gratuita por volumen (`N` clientes comprobados). |
-| `ContextualPromotion` | Fase 1 | Oferta de un `MerchantPartner` mostrada solo cuando un consumible está en `Amarillo` o `Rojo` dentro de la zona del comercio, con código corto único por usuario. |
-| `CouponRedemption` | Fase 1 | Validación de compra en mostrador sin instalar software ni requerir computadora (WhatsApp de validación, enlace web ligero en celular o conciliación semanal). Sustenta cobro por canje y reporte mensual. |
-| `WorkshopLink` | Fase 1 (opt-in) | Extensión de `HomeWorkshopTag` cuando el taller es `MerchantPartner`: con consentimiento expreso y revocable, comparte únicamente la fecha estimada del próximo servicio. |
-| `PlusSubscription` | Fase 1 (opcional) | Suscripción para `2+` vehículos personales/familiares y respaldo en la nube. |
-| `SupplierSponsorship` | Fase 2 | Especificación técnica contextual patrocinada por distribuidores o marcas, siempre etiquetada como patrocinio. |
-| `MicroFleetAccount` | Fase 2 | Panel B2B para negocios con `2–15` motos comerciales enfocado en recordatorios y control de gastos. |
+| `ProSubscription` | v1.0 (Mes 3+) | Suscripción B2C (`$49 MXN/mes` o `$449 MXN/año` vía IAP con `15%` de comisión) para `2+` vehículos personales/familiares y funciones avanzadas. Control explícito de *churn* (`8%–12%/mes`). |
+| `CloudBackup` | v1.0 Pro | Respaldo y sincronización ligera en la nube de vehículos, `MaintenanceLog` y fotografías de comprobantes. Requiere consentimiento expreso (LFPDPPP), cifrado `TLS/HTTPS` y `AES-256`, y borrado definitivo de cuenta (derechos ARCO). |
+| `InteractiveSilhouette2D` | v1.0 Pro | Silueta vectorial ligera (SVG, 4 vistas por tipo de moto) que ilumina las 5 zonas críticas en `Verde`, `Amarillo` o `Rojo` según `WearTrafficLight` y navega al consumible al tocarla. |
+| `SavingsPlanner` | v1.0 Pro | Planeador de ahorro preventivo que calcula cuánto apartar por semana o quincena para cubrir el próximo servicio en `Amarillo`/`Rojo` sin desbalancear liquidez. |
+| `MerchantPartner` | Piloto Xalapa (M4–M5) / Autoservicio (Año 2–3) | Taller (`SCIAN 811492`), refaccionaria (`SCIAN 468311`) o negocio mixto (nombre, giro, zona, contacto y esquema: `$399/mes` o pago por venta comprobada tras prueba gratuita por volumen de `N` clientes). |
+| `ContextualPromotion` | Comercios locales | Oferta de un `MerchantPartner` mostrada únicamente dentro de `/consumable/:id` cuando un consumible está en `Amarillo` o `Rojo` dentro de la zona del comercio, con código corto único por usuario (ej. `ITN-482`). |
+| `CouponRedemption` | Comercios locales | Validación de compra en mostrador mediante **enlace web ligero en el celular del encargado** (sin instalar software ni computadora en caja). Registra avance de prueba por volumen (`X de N`) y sustenta facturación CFDI 4.0. |
+| `WorkshopLink` | Opt-in comercios | Extensión de `HomeWorkshopTag` cuando el taller es `MerchantPartner`: con consentimiento expreso y revocable, comparte únicamente la fecha estimada del próximo servicio. |
 
-### 3.1 Reglas de comercios y canjes (Fase 1)
+### 3.1 Reglas de comercios, privacidad y soporte
 
-1. Toda `ContextualPromotion` lleva la leyenda visible **"Promoción pagada"** y el nombre del comercio.
+1. Toda `ContextualPromotion` lleva la leyenda visible **"Promoción pagada"** y el nombre del comercio, con aviso de que Itinera no califica ni certifica talleres.
 2. Cero estrellas, reseñas, rankings, certificaciones ni mapa/directorio público de talleres.
 3. Máximo una promoción por consumible en `Amarillo`/`Rojo`; nunca en `Verde`; desactivable en Ajustes.
-4. La validación de canjes nunca exige instalar software ni tener computadora en caja.
-5. La prueba comercial es por volumen (`N` clientes comprobados sin costo), nunca por reloj, y solo inicia tras superar `>1,000–2,000` MAU locales.
-6. En Fase 0 solo existe `HomeWorkshopTag` (local, sin transferencia de datos); `WorkshopLink` requiere consentimiento expreso, aviso de privacidad y borrado a solicitud.
+4. La validación de canjes opera por enlace web ligero en el celular del encargado y nunca exige instalar software ni tener computadora en caja.
+5. La prueba comercial es siempre por volumen (`N` clientes comprobados sin costo), nunca por calendario; incluye kit físico QR en mostrador para Xalapa (y PDF autodescargable en plazas foráneas).
+6. En versión gratuita la información vive 100% en SQLite local sin cuenta ni recolección personal; `CloudBackup` y `WorkshopLink` requieren consentimiento expreso, Aviso de Privacidad y borrado definitivo (ARCO).
+7. Soporte en 3 capas sin bots pagos: (1) preguntas frecuentes y videos cortos dentro de la app, (2) correo/formulario asíncrono para usuarios gratuitos (24–48 h hábiles), y (3) WhatsApp Business gratuito privado visible únicamente dentro del portal web de comercios y cuentas Pro activas.
 
 ### 3.2 Propiedad y número de vehículos
 
 | Perfil | Clasificación | Producto |
 | :--- | :--- | :--- |
-| Dueño de 1 moto personal (incluye repartidor independiente dueño de su moto) | B2C prioritario MVP | Fase 0 gratuita (`1` moto) |
-| Persona u hogar con `2+` motos personales/familiares | B2C multi-unidad | `PlusSubscription` (Fase 1) |
-| Conductor de moto ajena (empleador) sin encargado de mantenimiento | B2C operador (no prioritario) | Fase 0 gratuita |
-| Negocio con `2–15` motos y dueño/encargado de gestión | Prospecto B2B flotilla | `MicroFleetAccount` (Fase 2) |
+| Dueño de 1 moto personal (incluye repartidor independiente dueño de su moto) | B2C prioritario | Versión gratuita v1.0 (`1` moto, SQLite local) |
+| Persona u hogar con `2+` motos personales/familiares o mayor necesidad de control/respaldo | B2C avanzado | `ProSubscription` v1.0 (`$49/mes` o `$449/año`) |
+| Conductor de moto ajena (empleador) sin control del gasto | B2C operador (no prioritario) | Versión gratuita v1.0 |
+| Negocio con flotillas comerciales (`2–15+` unidades) | Fuera de alcance inicial | Diferido (reevaluar solo tras consolidar B2C y comercios) |
 
 ## 4. Exclusiones explícitas
 
-- `CertifiedWorkshopDirectory`: no hay directorio navegable ni calificación/certificación de talleres.
-- `ExactModelPartsCatalog`: no se mantiene catálogo universal de refacciones por modelo y año.
-- `HeavyDutyFleet`: camiones, tractocamiones y autobuses quedan fuera permanentemente.
+- `CertifiedWorkshopDirectory`: sin directorio navegable, mapa ni calificación/certificación de talleres.
+- `InvasiveAdNetworks`: cero publicidad invasiva (AdMob, banners o videos intersticiales) para proteger apertura `< 3 s`.
+- `Heavy3DVehicleModels`: sin modelos 3D pesados; la vista visual usa `InteractiveSilhouette2D` (SVG).
+- `MicroFleetManagement`: sin gestión de micro-flotillas comerciales ni patrocinios en el alcance inicial.
+- `ExactModelPartsCatalog`: sin catálogo universal de refacciones por modelo y año.
+- `HeavyDutyFleet`: camiones, tractocamiones y autobuses fuera permanentemente.
 - `FuelAccountingLedger`: sin registro de cargas de gasolina, consumo km/L ni contabilidad de viajes.
+- `OpenWhatsAppFreeSupport`: sin número público de WhatsApp en tiendas ni en la versión gratuita.
 
 ## 5. Reglas matemáticas y plantillas
 

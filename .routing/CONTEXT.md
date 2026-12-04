@@ -14,14 +14,14 @@ Punto de entrada del repositorio **Itinera**. Leer antes de planear o ejecutar t
 
 ## Alcance por fases
 
-- **Fase 0 (MVP):** 1 motocicleta principal gratuita (`110–250 cc`, cadena o CVT, plantilla personalizada abierta a otras cilindradas), Android-First, Local-First (SQLite), `$0` en nube.
-- **Fase 1 (`>1,000–2,000` MAU locales):** promociones pagadas etiquetadas para talleres/refaccionarias tras prueba por volumen, vinculación ligera opt-in (`WorkshopLink`) y plan opcional `PlusSubscription` (`2+` motos personales + respaldo en nube).
-- **Fase 2 (`>10,000+` MAU multi-ciudad):** micro-flotillas B2B (`2–15` motos), patrocinios técnicos de distribuidores y apertura a automóviles / iOS.
+- **Lanzamiento v1.0 (Mes 3, Año 1):** aplicación multiplataforma **Android + iOS** (una sola base de código + CI macOS), versión gratuita `100%` local en SQLite para 1 motocicleta (`110–250 cc`, cadena o CVT, plantilla editable para otras cilindradas, resumen exportable gratuito, `0` AdMob) y suscripción opcional **`Itinera Pro`** (`$49/mes` o `$449/año` Años 1–2; ajuste inflacionario `$52/mes` o `$479/año` en Año 3) con multimoto, respaldo en nube con fotos, silueta 2D vectorial y planeador de ahorro.
+- **Comercios piloto Xalapa (Meses 4–12, Año 1):** prueba gratuita por volumen con talleres (`SCIAN 811492`) y refaccionarias (`SCIAN 468311`), validación por enlace web en celular del encargado, kit físico QR de mostrador y cobro por SPEI + CFDI 4.0 desde el Mes 6 (`$399/mes` Años 1–2; `$429/mes` Año 3, o pago por venta comprobada).
+- **Escalamiento multi-ciudad (Años 2–3):** portal web de autoservicio para negocios con cartel QR descargable en PDF y evaluación futura de automóviles; **excluidos del alcance inicial** anuncios invasivos, modelos 3D pesados, micro-flotillas empresariales y WhatsApp abierto para soporte gratuito.
 
 ## Stack actual
 
 - **Prototipo (`prototype/`):** Bun, Vite 8, Vue 3, TypeScript, Vue Router, UnoCSS, Reka UI.
-- **Aplicación final (MVP):** *por definir* bajo restricción **Android-First + SQLite Local-First**.
+- **Aplicación final (v1.0):** *por definir* bajo restricción **multiplataforma Android + iOS con SQLite Local-First en versión gratuita y nube ligera solo para Pro/comercios**.
 - **Automatización de encuestas (`scripts/forms/`):** Google Apps Script (V8) + verificador en Node.
 
 ## Reglas generales
